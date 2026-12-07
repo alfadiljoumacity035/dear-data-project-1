@@ -1,5 +1,5 @@
 float scrollY = 0;
-int totalHeight = 18600;  
+int totalHeight = 18900;  
 void setup() {
   size(500, 600);
 }
@@ -72,6 +72,7 @@ void draw() {
   drawSaturday7(17700);
   drawSunday11(18000);
   drawSunday12(18300);
+  drawMonday10(18600);
 
 
 
@@ -984,4 +985,21 @@ void drawSunday12(int y) {
   text("Activity: " + getActivity37(), 30, y + 180);
   text("Location: Wade Coffee Shop", 30, y + 210);
   text("Mood: Feeling good", 30, y + 240);
+}
+
+String getActivity38() {
+  return "Playing football";
+}
+
+void drawMonday10(int y) {
+  textSize(22);
+  text("Activity Diary - Row 65", 30, y + 40);
+
+  textSize(16);
+  text("Day: Monday", 30, y + 90);
+  text("Date: 09/11/2026", 30, y + 120);
+  text("Time: 09:00", 30, y + 150);
+  text("Activity: " + getActivity38(), 30, y + 180);
+  text("Location: Park", 30, y + 210);
+  text("Mood: Amused", 30, y + 240);
 }
