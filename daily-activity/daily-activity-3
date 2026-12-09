@@ -1,19 +1,21 @@
+
 float scrollY = 0;
-int totalHeight = 29700;  
+int totalHeight = 29700;
+
 void setup() {
   size(500, 600);
 }
 
 void draw() {
-  background(245);
-  fill(30);
+  background(248, 245, 235);
 
-  translate(0, -scrollY);  // shift everything by the scroll amount
+  pushMatrix();
+  translate(0, -scrollY);
 
   drawMonday(0);
   drawTuesday(300);
   drawWednesday(600);
-  drawThursday(900); 
+  drawThursday(900);
   drawFriday(1200);
   drawSaturday(1500);
   drawSunday(1800);
@@ -110,16 +112,86 @@ void draw() {
   drawSaturday11(29100);
   drawSaturday12(29400);
 
-
-
+  popMatrix();
 }
+
+
+void drawCard(int y, String mood) {
+
+ 
+  noStroke();
+  fill(225, 220, 210);
+  rect(19, y + 14, 466, 276, 18);
+
+  fill(255, 254, 250);
+  rect(15, y + 10, 466, 276, 18);
+
+  fill(moodColour(mood));
+  rect(15, y + 10, 9, 276, 5);
+
+  fill(moodColour(mood));
+  ellipse(452, y + 34, 13, 13);
+  ellipse(432, y + 34, 5, 5);
+
+  fill(235, 220, 190, 190);
+  rect(215, y + 5, 62, 13, 4);
+}
+
+
+
+
+color moodColour(String mood) {
+
+  if (mood.equals("Happy") || mood.equals("Feeling good")) {
+    return color(255, 210, 220);
+  }
+  else if (mood.equals("Calm") || mood.equals("Relaxed")) {
+    return color(190, 225, 215);
+  }
+  else if (mood.equals("Tired")) {
+    return color(245, 220, 175);
+  }
+  else if (mood.equals("Bored")) {
+    return color(220, 215, 235);
+  }
+  else if (mood.equals("Focused")) {
+    return color(195, 220, 245);
+  }
+  else if (mood.equals("Satisfied") || mood.equals("Satisfaction")) {
+    return color(220, 230, 185);
+  }
+  else if (mood.equals("Neutral")) {
+    return color(230, 225, 210);
+  }
+  else if (mood.equals("Amused") || mood.equals("Amusment")) {
+    return color(250, 210, 180);
+  }
+  else if (mood.equals("Good")) {
+    return color(210, 230, 195);
+  }
+  else if (mood.equals("Energised")) {
+    return color(250, 225, 160);
+  }
+  else if (mood.equals("Unhappy")) {
+    return color(205, 215, 235);
+  }
+
+  return color(220, 220, 220);
+}
+
+
+
 
 void mouseWheel(MouseEvent event) {
-  scrollY += event.getCount() * 20;               // 20 = scroll speed
-  scrollY = constrain(scrollY, 0, totalHeight - height);  // stop at top and bottom
+  scrollY += event.getCount() * 20;
+  scrollY = constrain(scrollY, 0, totalHeight - height);
 }
 
+
+
 void drawMonday(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 1", 30, y + 40);
   textSize(16);
@@ -131,8 +203,9 @@ void drawMonday(int y) {
   text("Mood: Happy", 30, y + 240);
 }
 
-
 void drawTuesday(int y) {
+  drawCard(y, "Good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 2", 30, y + 40);
   textSize(16);
@@ -144,8 +217,9 @@ void drawTuesday(int y) {
   text("Mood: Good", 30, y + 240);
 }
 
-
 void drawWednesday(int y) {
+  drawCard(y, "Bored");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 3", 30, y + 40);
   textSize(16);
@@ -157,260 +231,300 @@ void drawWednesday(int y) {
   text("Mood: Bored", 30, y + 240);
 }
 
-
 void drawThursday(int y) {
-textSize(22);
-text("Activity Diary - Row 4", 30, y + 40);
-textSize(16);
-text("Day: Thursday", 30, y + 90);
-text("Date: 08/10/2026", 30, y + 120);
-text("Time: 20:00", 30, y + 150);
-text("Activity: Whatching ftball", 30, y + 180);
-text("Location: Box park", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 4", 30, y + 40);
+  textSize(16);
+  text("Day: Thursday", 30, y + 90);
+  text("Date: 08/10/2026", 30, y + 120);
+  text("Time: 20:00", 30, y + 150);
+  text("Activity: Whatching ftball", 30, y + 180);
+  text("Location: Box park", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawFriday(int y) {
-textSize(22);
-text("Activity Diary - Row 5", 30, y + 40);
-textSize(16);
-text("Day: Friday", 30, y + 90);
-text("Date: 09/10/2026", 30, y + 120);
-text("Time: 15:00", 30, y + 150);
-text("Activity: Meeting friend", 30, y + 180);
-text("Location: Fulham", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 5", 30, y + 40);
+  textSize(16);
+  text("Day: Friday", 30, y + 90);
+  text("Date: 09/10/2026", 30, y + 120);
+  text("Time: 15:00", 30, y + 150);
+  text("Activity: Meeting friend", 30, y + 180);
+  text("Location: Fulham", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawSaturday(int y) {
-textSize(22);
-text("Activity Diary - Row 6", 30, y + 40);
-textSize(16);
-text("Day: Saturday", 30, y + 90);
-text("Date: 10/10/2026", 30, y + 120);
-text("Time: 12:00", 30, y + 150);
-text("Activity: Having coffee", 30, y + 180);
-text("Location: Wade coffee shop", 30, y + 210);
-text("Mood: Feeling good", 30, y + 240);
+  drawCard(y, "Feeling good");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 6", 30, y + 40);
+  textSize(16);
+  text("Day: Saturday", 30, y + 90);
+  text("Date: 10/10/2026", 30, y + 120);
+  text("Time: 12:00", 30, y + 150);
+  text("Activity: Having coffee", 30, y + 180);
+  text("Location: Wade coffee shop", 30, y + 210);
+  text("Mood: Feeling good", 30, y + 240);
 }
 
 void drawSunday(int y) {
-textSize(22);
-text("Activity Diary - Row 7", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 11/10/2026", 30, y + 120);
-text("Time: 13:00", 30, y + 150);
-text("Activity: Shoping", 30, y + 180);
-text("Location: Covent gardens", 30, y + 210);
-text("Mood: Unhappy", 30, y + 240);
+  drawCard(y, "Unhappy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 7", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 11/10/2026", 30, y + 120);
+  text("Time: 13:00", 30, y + 150);
+  text("Activity: Shoping", 30, y + 180);
+  text("Location: Covent gardens", 30, y + 210);
+  text("Mood: Unhappy", 30, y + 240);
 }
 
 void drawMonday2(int y) {
-textSize(22);
-text("Activity Diary - Row 8", 30, y + 40);
-textSize(16);
-text("Day: Monday", 30, y + 90);
-text("Date: 12/10/2026", 30, y + 120);
-text("Time: 06:30", 30, y + 150);
-text("Activity: Revision", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Neutral", 30, y + 240);
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 8", 30, y + 40);
+  textSize(16);
+  text("Day: Monday", 30, y + 90);
+  text("Date: 12/10/2026", 30, y + 120);
+  text("Time: 06:30", 30, y + 150);
+  text("Activity: Revision", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Neutral", 30, y + 240);
 }
 
 void drawMonday3(int y) {
-textSize(22);
-text("Activity Diary - Row 9", 30, y + 40);
-textSize(16);
-text("Day: Monday", 30, y + 90);
-text("Date: 12/10/2026", 30, y + 120);
-text("Time: 08:00", 30, y + 150);
-text("Activity: Sycling", 30, y + 180);
-text("Location: Angel", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 9", 30, y + 40);
+  textSize(16);
+  text("Day: Monday", 30, y + 90);
+  text("Date: 12/10/2026", 30, y + 120);
+  text("Time: 08:00", 30, y + 150);
+  text("Activity: Sycling", 30, y + 180);
+  text("Location: Angel", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawWednesday2(int y) {
-textSize(22);
-text("Activity Diary - Row 12", 30, y + 40);
-textSize(16);
-text("Day: Wednesday", 30, y + 90);
-text("Date: 14/10/2026", 30, y + 120);
-text("Time: 17:00", 30, y + 150);
-text("Activity: Cooking", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Calm", 30, y + 240);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 12", 30, y + 40);
+  textSize(16);
+  text("Day: Wednesday", 30, y + 90);
+  text("Date: 14/10/2026", 30, y + 120);
+  text("Time: 17:00", 30, y + 150);
+  text("Activity: Cooking", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Calm", 30, y + 240);
 }
 
 void drawThursday2(int y) {
-textSize(22);
-text("Activity Diary - Row 13", 30, y + 40);
-textSize(16);
-text("Day: Thursday", 30, y + 90);
-text("Date: 15/10/2026", 30, y + 120);
-text("Time: 18:00", 30, y + 150);
-text("Activity: Runing", 30, y + 180);
-text("Location: Park", 30, y + 210);
-text("Mood: Amusment", 30, y + 240);
+  drawCard(y, "Amusment");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 13", 30, y + 40);
+  textSize(16);
+  text("Day: Thursday", 30, y + 90);
+  text("Date: 15/10/2026", 30, y + 120);
+  text("Time: 18:00", 30, y + 150);
+  text("Activity: Runing", 30, y + 180);
+  text("Location: Park", 30, y + 210);
+  text("Mood: Amusment", 30, y + 240);
 }
 
 void drawThursday3(int y) {
-textSize(22);
-text("Activity Diary - Row 14", 30, y + 40);
-textSize(16);
-text("Day: Thursday", 30, y + 90);
-text("Date: 15/10/2026", 30, y + 120);
-text("Time: 20:00", 30, y + 150);
-text("Activity: Dinner", 30, y + 180);
-text("Location: Resturant", 30, y + 210);
-text("Mood: Satisfaction", 30, y + 240);
+  drawCard(y, "Satisfaction");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 14", 30, y + 40);
+  textSize(16);
+  text("Day: Thursday", 30, y + 90);
+  text("Date: 15/10/2026", 30, y + 120);
+  text("Time: 20:00", 30, y + 150);
+  text("Activity: Dinner", 30, y + 180);
+  text("Location: Resturant", 30, y + 210);
+  text("Mood: Satisfaction", 30, y + 240);
 }
 
 void drawFriday2(int y) {
-textSize(22);
-text("Activity Diary - Row 15", 30, y + 40);
-textSize(16);
-text("Day: Friday", 30, y + 90);
-text("Date: 16/10/2026", 30, y + 120);
-text("Time: 22:00", 30, y + 150);
-text("Activity: Gym", 30, y + 180);
-text("Location: Any time fittness", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 15", 30, y + 40);
+  textSize(16);
+  text("Day: Friday", 30, y + 90);
+  text("Date: 16/10/2026", 30, y + 120);
+  text("Time: 22:00", 30, y + 150);
+  text("Activity: Gym", 30, y + 180);
+  text("Location: Any time fittness", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawFriday3(int y) {
-textSize(22);
-text("Activity Diary - Row 16", 30, y + 40);
-textSize(16);
-text("Day: Friday", 30, y + 90);
-text("Date: 16/10/2026", 30, y + 120);
-text("Time: 23:00", 30, y + 150);
-text("Activity: Movie", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Calm", 30, y + 240);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 16", 30, y + 40);
+  textSize(16);
+  text("Day: Friday", 30, y + 90);
+  text("Date: 16/10/2026", 30, y + 120);
+  text("Time: 23:00", 30, y + 150);
+  text("Activity: Movie", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Calm", 30, y + 240);
 }
 
 void drawSaturday2(int y) {
-textSize(22);
-text("Activity Diary - Row 17", 30, y + 40);
-textSize(16);
-text("Day: Saturday", 30, y + 90);
-text("Date: 17/10/2026", 30, y + 120);
-text("Time: 09:00", 30, y + 150);
-text("Activity: Listen music", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Calm", 30, y + 240);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 17", 30, y + 40);
+  textSize(16);
+  text("Day: Saturday", 30, y + 90);
+  text("Date: 17/10/2026", 30, y + 120);
+  text("Time: 09:00", 30, y + 150);
+  text("Activity: Listen music", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Calm", 30, y + 240);
 }
 
 void drawSunday2(int y) {
-textSize(22);
-text("Activity Diary - Row 18", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 18/10/2026", 30, y + 120);
-text("Time: 09:00", 30, y + 150);
-text("Activity: Play football", 30, y + 180);
-text("Location: Park", 30, y + 210);
-text("Mood: Amusment", 30, y + 240);
+  drawCard(y, "Amusment");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 18", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 18/10/2026", 30, y + 120);
+  text("Time: 09:00", 30, y + 150);
+  text("Activity: Play football", 30, y + 180);
+  text("Location: Park", 30, y + 210);
+  text("Mood: Amusment", 30, y + 240);
 }
 
 void drawSunday3(int y) {
-textSize(22);
-text("Activity Diary - Row 19", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 18/10/2026", 30, y + 120);
-text("Time: 11:00", 30, y + 150);
-text("Activity: Breakfast", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Satisfaction", 30, y + 240);
+  drawCard(y, "Satisfaction");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 19", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 18/10/2026", 30, y + 120);
+  text("Time: 11:00", 30, y + 150);
+  text("Activity: Breakfast", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Satisfaction", 30, y + 240);
 }
 
 void drawSunday4(int y) {
-textSize(22);
-text("Activity Diary - Row 20", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 18/10/2026", 30, y + 120);
-text("Time: 13:00", 30, y + 150);
-text("Activity: Coffee", 30, y + 180);
-text("Location: Kings cross", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 20", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 18/10/2026", 30, y + 120);
+  text("Time: 13:00", 30, y + 150);
+  text("Activity: Coffee", 30, y + 180);
+  text("Location: Kings cross", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawSunday5(int y) {
-textSize(22);
-text("Activity Diary - Row 21", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 18/10/2026", 30, y + 120);
-text("Time: 17:00", 30, y + 150);
-text("Activity: Video games", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Amusment", 30, y + 240);
+  drawCard(y, "Amusment");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 21", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 18/10/2026", 30, y + 120);
+  text("Time: 17:00", 30, y + 150);
+  text("Activity: Video games", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Amusment", 30, y + 240);
 }
 
 void drawSunday6(int y) {
-textSize(22);
-text("Activity Diary - Row 22", 30, y + 40);
-textSize(16);
-text("Day: Sunday", 30, y + 90);
-text("Date: 18/10/2026", 30, y + 120);
-text("Time: 19:00", 30, y + 150);
-text("Activity: Reading", 30, y + 180);
-text("Location: Libarary", 30, y + 210);
-text("Mood: Happy", 30, y + 240);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 22", 30, y + 40);
+  textSize(16);
+  text("Day: Sunday", 30, y + 90);
+  text("Date: 18/10/2026", 30, y + 120);
+  text("Time: 19:00", 30, y + 150);
+  text("Activity: Reading", 30, y + 180);
+  text("Location: Libarary", 30, y + 210);
+  text("Mood: Happy", 30, y + 240);
 }
 
 void drawMonday4(int y) {
-textSize(22);
-text("Activity Diary - Row 23", 30, y + 40);
-textSize(16);
-text("Day: Monday", 30, y + 90);
-text("Date: 19/10/2026", 30, y + 120);
-text("Time: 09:00", 30, y + 150);
-text("Activity: Lecture", 30, y + 180);
-text("Location: University", 30, y + 210);
-text("Mood: Calm", 30, y + 240);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 23", 30, y + 40);
+  textSize(16);
+  text("Day: Monday", 30, y + 90);
+  text("Date: 19/10/2026", 30, y + 120);
+  text("Time: 09:00", 30, y + 150);
+  text("Activity: Lecture", 30, y + 180);
+  text("Location: University", 30, y + 210);
+  text("Mood: Calm", 30, y + 240);
 }
 
 void drawMonday5(int y) {
-textSize(22);
-text("Activity Diary - Row 24", 30, y + 40);
-textSize(16);
-text("Day: Monday", 30, y + 90);
-text("Date: 19/10/2026", 30, y + 120);
-text("Time: 13:00", 30, y + 150);
-text("Activity: Tutorial", 30, y + 180);
-text("Location: University", 30, y + 210);
-text("Mood: Calm", 30, y + 240);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 24", 30, y + 40);
+  textSize(16);
+  text("Day: Monday", 30, y + 90);
+  text("Date: 19/10/2026", 30, y + 120);
+  text("Time: 13:00", 30, y + 150);
+  text("Activity: Tutorial", 30, y + 180);
+  text("Location: University", 30, y + 210);
+  text("Mood: Calm", 30, y + 240);
 }
 
 void drawTuesday4(int y) {
-textSize(22);
-text("Activity Diary - Row 25", 30, y + 40);
-textSize(16);
-text("Day: Tuesday", 30, y + 90);
-text("Date: 20/10/2026", 30, y + 120);
-text("Time: 14:00", 30, y + 150);
-text("Activity: Table tennis", 30, y + 180);
-text("Location: University", 30, y + 210);
-text("Mood: Amusment", 30, y + 240);
+  drawCard(y, "Amusment");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 25", 30, y + 40);
+  textSize(16);
+  text("Day: Tuesday", 30, y + 90);
+  text("Date: 20/10/2026", 30, y + 120);
+  text("Time: 14:00", 30, y + 150);
+  text("Activity: Table tennis", 30, y + 180);
+  text("Location: University", 30, y + 210);
+  text("Mood: Amusment", 30, y + 240);
 }
 
 void drawTuesday5(int y) {
-textSize(22);
-text("Activity Diary - Row 26", 30, y + 40);
-textSize(16);
-text("Day: Tuesday", 30, y + 90);
-text("Date: 20/10/2026", 30, y + 120);
-text("Time: 17:00", 30, y + 150);
-text("Activity: Reading", 30, y + 180);
-text("Location: Home", 30, y + 210);
-text("Mood: Satisfaction", 30, y + 240);
+  drawCard(y, "Satisfaction");
+  fill(45, 42, 40);
+  textSize(22);
+  text("Activity Diary - Row 26", 30, y + 40);
+  textSize(16);
+  text("Day: Tuesday", 30, y + 90);
+  text("Date: 20/10/2026", 30, y + 120);
+  text("Time: 17:00", 30, y + 150);
+  text("Activity: Reading", 30, y + 180);
+  text("Location: Home", 30, y + 210);
+  text("Mood: Satisfaction", 30, y + 240);
 }
 
-// Method with a return value: builds the text for row 25 and returns it
 String getTuesday6() {
   String entry = "Day: Tuesday\n" +
                  "Date: 20/10/2026\n" +
@@ -420,8 +534,10 @@ String getTuesday6() {
                  "Mood: Bored";
   return entry;
 }
-// Draws row 25 using the text returned above
+
 void drawTuesday6(int y) {
+  drawCard(y, "Bored");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 27", 30, y + 40);
   textSize(16);
@@ -434,6 +550,8 @@ String getActivity() {
 }
 
 void drawWednesday3(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 28", 30, y + 40);
   textSize(16);
@@ -448,7 +566,10 @@ void drawWednesday3(int y) {
 String getActivity2() {
   return "Listening to music";
 }
+
 void drawWednesday4(int y) {
+  drawCard(y, "Relaxed");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 29", 30, y + 40);
   textSize(16);
@@ -465,6 +586,8 @@ String getActivity3() {
 }
 
 void drawThursday4(int y) {
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 30", 30, y + 40);
   textSize(16);
@@ -481,6 +604,8 @@ String getActivity4() {
 }
 
 void drawThursday5(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 31", 30, y + 40);
   textSize(16);
@@ -497,9 +622,10 @@ String getActivity5() {
 }
 
 void drawFriday4(int y) {
+  drawCard(y, "Tired");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 32", 30, y + 40);
-
   textSize(16);
   text("Day: Friday", 30, y + 90);
   text("Date: 23/10/2026", 30, y + 120);
@@ -514,9 +640,10 @@ String getActivity6() {
 }
 
 void drawFriday5(int y) {
+  drawCard(y, "Feeling good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 33", 30, y + 40);
-
   textSize(16);
   text("Day: Friday", 30, y + 90);
   text("Date: 23/10/2026", 30, y + 120);
@@ -531,6 +658,8 @@ String getActivity7() {
 }
 
 void drawSaturday3(int y) {
+  drawCard(y, "Bored");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 34", 30, y + 40);
   textSize(16);
@@ -547,6 +676,8 @@ String getActivity8() {
 }
 
 void drawSaturday4(int y) {
+  drawCard(y, "Good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 35", 30, y + 40);
   textSize(16);
@@ -557,11 +688,14 @@ void drawSaturday4(int y) {
   text("Location: University", 30, y + 210);
   text("Mood: Good", 30, y + 240);
 }
+
 String getActivity9() {
   return "Evening walk";
 }
 
 void drawSunday7(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 36", 30, y + 40);
   textSize(16);
@@ -578,6 +712,8 @@ String getActivity10() {
 }
 
 void drawSunday8(int y) {
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 37", 30, y + 40);
   textSize(16);
@@ -594,6 +730,8 @@ String getActivity11() {
 }
 
 void drawMonday6(int y) {
+  drawCard(y, "Satisfied");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 38", 30, y + 40);
   textSize(16);
@@ -610,6 +748,8 @@ String getActivity12() {
 }
 
 void drawMonday7(int y) {
+  drawCard(y, "Energised");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 39", 30, y + 40);
   textSize(16);
@@ -626,6 +766,8 @@ String getActivity13() {
 }
 
 void drawTuesday7(int y) {
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 40", 30, y + 40);
   textSize(16);
@@ -642,6 +784,8 @@ String getActivity14() {
 }
 
 void drawTuesday8(int y) {
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 41", 30, y + 40);
   textSize(16);
@@ -658,6 +802,8 @@ String getActivity15() {
 }
 
 void drawWednesday5(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 42", 30, y + 40);
   textSize(16);
@@ -674,6 +820,8 @@ String getActivity16() {
 }
 
 void drawWednesday6(int y) {
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 43", 30, y + 40);
   textSize(16);
@@ -690,6 +838,8 @@ String getActivity17() {
 }
 
 void drawThursday6(int y) {
+  drawCard(y, "Satisfied");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 44", 30, y + 40);
   textSize(16);
@@ -706,6 +856,8 @@ String getActivity18() {
 }
 
 void drawThursday7(int y) {
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 45", 30, y + 40);
   textSize(16);
@@ -722,6 +874,8 @@ String getActivity19() {
 }
 
 void drawFriday6(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 46", 30, y + 40);
   textSize(16);
@@ -738,6 +892,8 @@ String getActivity20() {
 }
 
 void drawFriday7(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 47", 30, y + 40);
   textSize(16);
@@ -754,6 +910,8 @@ String getActivity21() {
 }
 
 void drawSaturday5(int y) {
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 48", 30, y + 40);
   textSize(16);
@@ -770,6 +928,8 @@ String getActivity22() {
 }
 
 void drawSunday9(int y) {
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 49", 30, y + 40);
   textSize(16);
@@ -786,6 +946,8 @@ String getActivity23() {
 }
 
 void drawSunday10(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 50", 30, y + 40);
   textSize(16);
@@ -802,6 +964,8 @@ String getActivity24() {
 }
 
 void drawMonday8(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 51", 30, y + 40);
   textSize(16);
@@ -818,6 +982,8 @@ String getActivity25() {
 }
 
 void drawMonday9(int y) {
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 52", 30, y + 40);
   textSize(16);
@@ -834,6 +1000,8 @@ String getActivity26() {
 }
 
 void drawTuesday9(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 53", 30, y + 40);
   textSize(16);
@@ -850,6 +1018,8 @@ String getActivity27() {
 }
 
 void drawTuesday10(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 54", 30, y + 40);
   textSize(16);
@@ -866,6 +1036,8 @@ String getActivity28() {
 }
 
 void drawWednesday7(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 55", 30, y + 40);
   textSize(16);
@@ -882,6 +1054,8 @@ String getActivity29() {
 }
 
 void drawWednesday8(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 56", 30, y + 40);
   textSize(16);
@@ -898,6 +1072,8 @@ String getActivity30() {
 }
 
 void drawThursday8(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 57", 30, y + 40);
   textSize(16);
@@ -914,6 +1090,8 @@ String getActivity31() {
 }
 
 void drawThursday9(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 58", 30, y + 40);
   textSize(16);
@@ -930,6 +1108,8 @@ String getActivity32() {
 }
 
 void drawFriday8(int y) {
+  drawCard(y, "Relaxed");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 59", 30, y + 40);
   textSize(16);
@@ -946,6 +1126,8 @@ String getActivity33() {
 }
 
 void drawFriday9(int y) {
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 60", 30, y + 40);
   textSize(16);
@@ -956,11 +1138,14 @@ void drawFriday9(int y) {
   text("Location: University", 30, y + 210);
   text("Mood: Focused", 30, y + 240);
 }
+
 String getActivity34() {
   return "Cooking";
 }
 
 void drawSaturday6(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 61", 30, y + 40);
   textSize(16);
@@ -977,9 +1162,10 @@ String getActivity35() {
 }
 
 void drawSaturday7(int y) {
+  drawCard(y, "Tired");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 62", 30, y + 40);
-
   textSize(16);
   text("Day: Saturday", 30, y + 90);
   text("Date: 07/11/2026", 30, y + 120);
@@ -994,9 +1180,10 @@ String getActivity36() {
 }
 
 void drawSunday11(int y) {
+  drawCard(y, "Bored");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 63", 30, y + 40);
-
   textSize(16);
   text("Day: Sunday", 30, y + 90);
   text("Date: 08/11/2026", 30, y + 120);
@@ -1011,9 +1198,10 @@ String getActivity37() {
 }
 
 void drawSunday12(int y) {
+  drawCard(y, "Feeling good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 64", 30, y + 40);
-
   textSize(16);
   text("Day: Sunday", 30, y + 90);
   text("Date: 08/11/2026", 30, y + 120);
@@ -1028,9 +1216,10 @@ String getActivity38() {
 }
 
 void drawMonday10(int y) {
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 65", 30, y + 40);
-
   textSize(16);
   text("Day: Monday", 30, y + 90);
   text("Date: 09/11/2026", 30, y + 120);
@@ -1045,9 +1234,10 @@ String getActivity39() {
 }
 
 void drawMonday11(int y) {
+  drawCard(y, "Good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 66", 30, y + 40);
-
   textSize(16);
   text("Day: Monday", 30, y + 90);
   text("Date: 09/11/2026", 30, y + 120);
@@ -1062,9 +1252,10 @@ String getActivity40() {
 }
 
 void drawTuesday11(int y) {
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 67", 30, y + 40);
-
   textSize(16);
   text("Day: Tuesday", 30, y + 90);
   text("Date: 10/11/2026", 30, y + 120);
@@ -1079,9 +1270,10 @@ String getActivity41() {
 }
 
 void drawWednesday9(int y) {
+  drawCard(y, "Energised");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 68", 30, y + 40);
-
   textSize(16);
   text("Day: Wednesday", 30, y + 90);
   text("Date: 11/11/2026", 30, y + 120);
@@ -1096,9 +1288,10 @@ String getActivity42() {
 }
 
 void drawWednesday10(int y) {
+  drawCard(y, "Satisfied");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 69", 30, y + 40);
-
   textSize(16);
   text("Day: Wednesday", 30, y + 90);
   text("Date: 11/11/2026", 30, y + 120);
@@ -1113,9 +1306,10 @@ String getActivity43() {
 }
 
 void drawThursday10(int y) {
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 70", 30, y + 40);
-
   textSize(16);
   text("Day: Thursday", 30, y + 90);
   text("Date: 12/11/2026", 30, y + 120);
@@ -1130,9 +1324,10 @@ String getActivity44() {
 }
 
 void drawThursday11(int y) {
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 71", 30, y + 40);
-
   textSize(16);
   text("Day: Thursday", 30, y + 90);
   text("Date: 12/11/2026", 30, y + 120);
@@ -1147,9 +1342,10 @@ String getActivity45() {
 }
 
 void drawFriday10(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 72", 30, y + 40);
-
   textSize(16);
   text("Day: Friday", 30, y + 90);
   text("Date: 13/11/2026", 30, y + 120);
@@ -1164,9 +1360,10 @@ String getActivity46() {
 }
 
 void drawFriday11(int y) {
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 73", 30, y + 40);
-
   textSize(16);
   text("Day: Friday", 30, y + 90);
   text("Date: 13/11/2026", 30, y + 120);
@@ -1181,9 +1378,10 @@ String getActivity47() {
 }
 
 void drawSaturday8(int y) {
+  drawCard(y, "Satisfied");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 74", 30, y + 40);
-
   textSize(16);
   text("Day: Saturday", 30, y + 90);
   text("Date: 14/11/2026", 30, y + 120);
@@ -1198,9 +1396,10 @@ String getActivity48() {
 }
 
 void drawSaturday9(int y) {
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 75", 30, y + 40);
-
   textSize(16);
   text("Day: Saturday", 30, y + 90);
   text("Date: 14/11/2026", 30, y + 120);
@@ -1215,9 +1414,10 @@ String getActivity49() {
 }
 
 void drawSunday13(int y) {
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 76", 30, y + 40);
-
   textSize(16);
   text("Day: Sunday", 30, y + 90);
   text("Date: 15/11/2026", 30, y + 120);
@@ -1226,12 +1426,14 @@ void drawSunday13(int y) {
   text("Location: Angel", 30, y + 210);
   text("Mood: Happy", 30, y + 240);
 }
+
 String getActivity50() {
   return "Reading";
 }
 
 void drawSunday14(int y) {
-  fill(30);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 77", 30, y + 40);
   textSize(16);
@@ -1248,7 +1450,8 @@ String getActivity51() {
 }
 
 void drawMonday12(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 78", 30, y + 40);
   textSize(16);
@@ -1265,7 +1468,8 @@ String getActivity52() {
 }
 
 void drawMonday13(int y) {
-  fill(30);
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 79", 30, y + 40);
   textSize(16);
@@ -1282,7 +1486,8 @@ String getActivity53() {
 }
 
 void drawTuesday12(int y) {
-  fill(30);
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 80", 30, y + 40);
   textSize(16);
@@ -1299,7 +1504,8 @@ String getActivity54() {
 }
 
 void drawTuesday13(int y) {
-  fill(30);
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 81", 30, y + 40);
   textSize(16);
@@ -1316,7 +1522,8 @@ String getActivity55() {
 }
 
 void drawWednesday11(int y) {
-  fill(30);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 82", 30, y + 40);
   textSize(16);
@@ -1333,7 +1540,8 @@ String getActivity56() {
 }
 
 void drawWednesday12(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 83", 30, y + 40);
   textSize(16);
@@ -1350,7 +1558,8 @@ String getActivity57() {
 }
 
 void drawThursday12(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 84", 30, y + 40);
   textSize(16);
@@ -1367,7 +1576,8 @@ String getActivity59() {
 }
 
 void drawFriday12(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 86", 30, y + 40);
   textSize(16);
@@ -1384,7 +1594,8 @@ String getActivity60() {
 }
 
 void drawFriday13(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 87", 30, y + 40);
   textSize(16);
@@ -1401,7 +1612,8 @@ String getActivity61() {
 }
 
 void drawSaturday10(int y) {
-  fill(30);
+  drawCard(y, "Happy");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 88", 30, y + 40);
   textSize(16);
@@ -1418,7 +1630,8 @@ String getActivity62() {
 }
 
 void drawSunday15(int y) {
-  fill(30);
+  drawCard(y, "Relaxed");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 89", 30, y + 40);
   textSize(16);
@@ -1435,7 +1648,8 @@ String getActivity63() {
 }
 
 void drawSunday16(int y) {
-  fill(30);
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 90", 30, y + 40);
   textSize(16);
@@ -1452,7 +1666,8 @@ String getActivity64() {
 }
 
 void drawMonday14(int y) {
-  fill(30);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 91", 30, y + 40);
   textSize(16);
@@ -1469,7 +1684,8 @@ String getActivity65() {
 }
 
 void drawMonday15(int y) {
-  fill(30);
+  drawCard(y, "Tired");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 92", 30, y + 40);
   textSize(16);
@@ -1486,7 +1702,8 @@ String getActivity66() {
 }
 
 void drawTuesday14(int y) {
-  fill(30);
+  drawCard(y, "Feeling good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 93", 30, y + 40);
   textSize(16);
@@ -1503,7 +1720,8 @@ String getActivity67() {
 }
 
 void drawTuesday15(int y) {
-  fill(30);
+  drawCard(y, "Bored");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 94", 30, y + 40);
   textSize(16);
@@ -1520,7 +1738,8 @@ String getActivity68() {
 }
 
 void drawWednesday13(int y) {
-  fill(30);
+  drawCard(y, "Good");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 95", 30, y + 40);
   textSize(16);
@@ -1537,7 +1756,8 @@ String getActivity69() {
 }
 
 void drawWednesday14(int y) {
-  fill(30);
+  drawCard(y, "Amused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 96", 30, y + 40);
   textSize(16);
@@ -1554,7 +1774,8 @@ String getActivity70() {
 }
 
 void drawThursday14(int y) {
-  fill(30);
+  drawCard(y, "Energised");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 97", 30, y + 40);
   textSize(16);
@@ -1571,7 +1792,8 @@ String getActivity71() {
 }
 
 void drawThursday15(int y) {
-  fill(30);
+  drawCard(y, "Calm");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 98", 30, y + 40);
   textSize(16);
@@ -1588,7 +1810,8 @@ String getActivity72() {
 }
 
 void drawFriday14(int y) {
-  fill(30);
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 99", 30, y + 40);
   textSize(16);
@@ -1605,7 +1828,8 @@ String getActivity73() {
 }
 
 void drawFriday15(int y) {
-  fill(30);
+  drawCard(y, "Satisfied");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 100", 30, y + 40);
   textSize(16);
@@ -1622,7 +1846,8 @@ String getActivity74() {
 }
 
 void drawSaturday11(int y) {
-  fill(30);
+  drawCard(y, "Focused");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 101", 30, y + 40);
   textSize(16);
@@ -1639,7 +1864,8 @@ String getActivity75() {
 }
 
 void drawSaturday12(int y) {
-  fill(30);
+  drawCard(y, "Neutral");
+  fill(45, 42, 40);
   textSize(22);
   text("Activity Diary - Row 102", 30, y + 40);
   textSize(16);
