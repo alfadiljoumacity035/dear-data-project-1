@@ -1,9 +1,20 @@
-
 float scrollY = 0;
-int totalHeight = 29700;
+int totalHeight = 30000;
+
+DiaryEntry entry103;
 
 void setup() {
   size(500, 600);
+
+  // Create an object (instance) of the DiaryEntry class
+  entry103 = new DiaryEntry(
+    "Sunday",
+    "29/11/2026",
+    "12:00",
+    "Board games",
+    "Friend's home",
+    "Amused"
+  );
 }
 
 void draw() {
@@ -111,6 +122,7 @@ void draw() {
   drawFriday15(28800);
   drawSaturday11(29100);
   drawSaturday12(29400);
+  entry103.display(29700);
 
   popMatrix();
 }
@@ -118,7 +130,6 @@ void draw() {
 
 void drawCard(int y, String mood) {
 
- 
   noStroke();
   fill(225, 220, 210);
   rect(19, y + 14, 466, 276, 18);
@@ -136,8 +147,6 @@ void drawCard(int y, String mood) {
   fill(235, 220, 190, 190);
   rect(215, y + 5, 62, 13, 4);
 }
-
-
 
 
 color moodColour(String mood) {
@@ -180,13 +189,10 @@ color moodColour(String mood) {
 }
 
 
-
-
 void mouseWheel(MouseEvent event) {
   scrollY += event.getCount() * 20;
   scrollY = constrain(scrollY, 0, totalHeight - height);
 }
-
 
 
 void drawMonday(int y) {
@@ -1875,4 +1881,42 @@ void drawSaturday12(int y) {
   text("Activity: " + getActivity75(), 30, y + 180);
   text("Location: Local supermarket", 30, y + 210);
   text("Mood: Neutral", 30, y + 240);
+}
+
+
+// Class to store and display diary information
+class DiaryEntry {
+  String day;
+  String date;
+  String time;
+  String activity;
+  String location;
+  String mood;
+
+  // Constructor
+  DiaryEntry(String d, String da, String t,
+             String a, String l, String m) {
+    day = d;
+    date = da;
+    time = t;
+    activity = a;
+    location = l;
+    mood = m;
+  }
+
+  // Method to display the diary entry at a given y position
+  void display(int y) {
+    drawCard(y, mood);
+    fill(45, 42, 40);
+    textSize(22);
+    text("Activity Diary - Row 103", 30, y + 40);
+
+    textSize(16);
+    text("Day: " + day, 30, y + 90);
+    text("Date: " + date, 30, y + 120);
+    text("Time: " + time, 30, y + 150);
+    text("Activity: " + activity, 30, y + 180);
+    text("Location: " + location, 30, y + 210);
+    text("Mood: " + mood, 30, y + 240);
+  }
 }
